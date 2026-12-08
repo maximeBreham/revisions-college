@@ -126,4 +126,13 @@ window.REVISIONS = [
     score: { cle: "geo6:best", sur: 20 },
     exercices: "geo-reperes-population-mondiale.js",
   },
+  {
+    matiere: "anglais",
+    titre: "Knights, dragons and legends",
+    description: "Vocabulaire : l'histoire du dragon, le corps, les adjectifs, les légendes · prononciation et pièges",
+    fichier: "anglais-legends-vocabulaire.html",
+    date: "2026-12-09",
+    score: { cle: "an6b:best", sur: 20 },
+    exercices: "anglais-legends-vocabulaire.js",
+  },
 ];

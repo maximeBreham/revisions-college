@@ -15,6 +15,11 @@ que dit l'utilisateur (matière, date du contrôle). Lire aussi le `CLAUDE.md` d
   un passage petit ou flou s'agrandit en le recadrant (`sips -c`, puis `sips -Z`). Pour agrandir une page
   de PDF (il n'y a ni `pdftoppm` ni `magick`) : la rendre en PNG avec un petit script `swift` et PDFKit
   (`PDFDocument`, `page(at:)`, `draw(with:to:)`) dans le scratchpad, puis la recadrer de la même façon.
+- **Une photo de téléphone** garde souvent son sens dans ses métadonnées, et `sips -c` la recadre alors de travers :
+  la convertir d'abord en PNG (`sips -s format png`), la tourner (`sips -r 90`), puis recadrer.
+- **Un cahier de vocabulaire, sans feuille du professeur** : un mot peut être mal recopié (« trick » pour « tricky »).
+  Le vérifier dans deux dictionnaires, enseigner le mot juste, le dire au parent et sur la page. À la saisie, la faute
+  attendue est refusée avec un mot d'explication (`presque` dans `exercices/anglais-legends-vocabulaire.js`).
 - **Une leçon complète qui reprend une révision déjà faite** (le classeur entier après la fiche d'un
   contrôle) : la nouvelle page charge aussi l'ancien fichier de questions pour les parties communes, et le
   nouveau fichier ne contient que ce qui est nouveau. Le défi du jour ne pose ainsi pas deux fois la même chose.
@@ -61,6 +66,10 @@ dans les messages de commit. Les images de `a-traiter/` ne sont jamais commitée
    - Les options sont du HTML : passer les textes par `Moteur.esc`.
    - Saisie de texte : `fields: [{ mode: "text" }]`, et un `check` tolérant (casse, espaces,
      accents si la matière le permet).
+   - Saisie en anglais : couper la correction automatique du champ (`autocorrect`, `autocapitalize`, `spellcheck`),
+     sinon le clavier français change les mots (`saisie` dans `exercices/anglais-legends-vocabulaire.js`).
+   - Dessin en SVG dans une question (`fig`) : pas de `color-mix` dans ses couleurs, il manque sur les vieux
+     téléphones et la forme devient noire. Un fond opaque, puis la couleur avec `fill-opacity`.
 2. **`revisions/<nom>.html`** : la page de révision, dans l'esprit des deux pages existantes
    (accueil avec menu d'activités, cours en fiches, exercices par thème, examen blanc de 20 questions).
    - Elle **réutilise** les questions au lieu de les recopier : elle charge
@@ -101,6 +110,9 @@ O=http://localhost:8765/.claude/skills/nouvelle-revision/outils
   du son (`AudioContext`) n'y avance pas : pour tester, remplacer `requestAnimationFrame` de l'iframe
   par un `setTimeout`. Une animation calée sur le son doit suivre `performance.now()`, sinon elle reste
   figée quand le son est en pause (téléphone).
+- Pour cliquer dans la page pendant un test (finir une activité, vérifier des zones à toucher) : servir depuis le
+  scratchpad un dossier qui contient un lien (`ln -s`) vers le dépôt et une page de test avec des `<iframe>` de
+  390 px. Même origine, donc le script de la page de test peut cliquer dans la révision.
 - Arrêter le serveur à la fin.
 
 ## 4. Montrer et publier
