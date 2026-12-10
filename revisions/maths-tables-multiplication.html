@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Les tables de multiplication · Révisions 6e</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Lexend:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../exercices/moteur.css">
+<style>
+/* accueil */
+.hero{padding:26px 2px 10px}
+.hero h1{font-size:clamp(32px,9.5vw,50px);font-weight:700;letter-spacing:-.01em}
+.hero h1 span{background:linear-gradient(transparent 62%,var(--hl) 62%,var(--hl) 92%,transparent 92%)}
+.hero .sub{color:var(--ink-soft);margin-top:8px}
+.menu{list-style:none;margin:14px 0 0;padding:0;background:var(--card);border-radius:var(--r-lg);border:2px solid var(--line);overflow:hidden}
+.menu li+li{border-top:2px solid var(--line)}
+.menu button{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;width:100%;padding:14px;background:none;border:0;text-align:left;cursor:pointer}
+.menu .ic{font-family:var(--head);font-weight:700;font-size:18px;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:var(--paper);color:var(--blue);border:2px solid var(--line)}
+.menu .t{font-family:var(--head);font-weight:600;font-size:19px;display:block}
+.menu .d{font-size:14px;color:var(--ink-soft);display:block}
+.menu .chev{font-size:22px;color:var(--ink-soft)}
+.exam-btn{display:block;width:100%;margin-top:14px;padding:18px 20px;border:0;border-radius:var(--r-lg);background:var(--blue);color:var(--on-ink);text-align:left;cursor:pointer}
+.exam-btn .t{font-family:var(--head);font-weight:700;font-size:25px;display:block}
+.exam-btn .d{font-size:14px;opacity:.9}
+.exam-btn.fait{background:var(--card);color:var(--ink);border:2px solid var(--green)}
+.foot{margin-top:22px;font-size:14px;color:var(--ink-soft)}
+.parents{margin-top:22px;background:var(--card);border:2px solid var(--line);border-radius:var(--r-md);padding:4px 16px;font-size:15px}
+.parents summary{cursor:pointer;font-family:var(--head);font-weight:600;font-size:17px;padding:10px 0}
+.parents ul{padding-left:20px;margin:4px 0 12px}.parents li{margin:6px 0}
+
+/* progression */
+.prog{background:var(--card);border:2px solid var(--line);border-radius:var(--r-lg);padding:14px 16px}
+.prog .big{font-family:var(--head);font-weight:700;font-size:22px}
+.prog .big b{color:var(--green);font-size:30px}
+.jauge{display:flex;height:14px;border-radius:99px;overflow:hidden;background:var(--line);margin:10px 0 8px}
+.jauge i{display:block;height:100%}
+.leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--ink-soft)}
+.leg span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--c);border:1px solid var(--b,transparent)}
+.flamme{margin-top:8px;font-size:15px}
+.s0{--c:var(--card);--b:var(--line)} .s1{--c:var(--bad-bg);--b:var(--red)} .s2{--c:var(--hl);--b:var(--hl)} .s3{--c:var(--green);--b:var(--green)}
+
+/* question des tables */
+.expr{font-family:var(--head);font-weight:700;font-size:clamp(44px,14vw,64px);text-align:center;margin:18px 0 6px;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.expr .slot{display:inline-block;min-width:1.6em;padding:0 .12em;border-bottom:5px solid var(--ink-soft);color:var(--blue)}
+.expr.ok .slot{color:var(--green);border-color:var(--green)}
+.expr.bad .slot{color:var(--red);border-color:var(--red);text-decoration:line-through}
+.etat{min-height:28px;text-align:center;font-family:var(--head);font-weight:600;font-size:19px}
+.etat.ok{color:var(--green)}
+.clavier{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.clavier button{height:60px;border-radius:var(--r-md);border:2px solid var(--line);background:var(--card);font-family:var(--head);font-weight:600;font-size:28px;cursor:pointer;box-shadow:0 3px 0 var(--line);touch-action:manipulation}
+.clavier button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.clavier .go{background:var(--ink);color:var(--paper);border-color:var(--ink);box-shadow:0 3px 0 var(--ink-soft);font-size:22px}
+.clavier button:disabled{opacity:.4}
+.corr{margin-top:12px;padding:12px 15px;border-radius:var(--r-md);border-left:6px solid var(--red);background:var(--card)}
+.corr .juste{font-family:var(--head);font-weight:700;font-size:30px;color:var(--green)}
+.nouveau{text-align:center;background:var(--card);border:2px solid var(--blue);border-radius:var(--r-lg);padding:18px 16px;margin-top:12px}
+.nouveau .lab{font-family:var(--head);font-weight:600;font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--blue)}
+.nouveau .f{font-family:var(--head);font-weight:700;font-size:48px;margin:6px 0}
+.nouveau .f b{color:var(--blue)}
+.compte{display:flex;justify-content:space-between;color:var(--ink-soft);font-size:14px}
+.bilan{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.bilan div{background:var(--card);border:2px solid var(--line);border-radius:var(--r-md);padding:10px 6px;text-align:center;font-size:13px;color:var(--ink-soft)}
+.bilan b{display:block;font-family:var(--head);font-size:28px;color:var(--ink)}
+
+/* la carte des tables */
+.carte{display:grid;grid-template-columns:repeat(9,1fr);gap:3px;margin-top:8px}
+.carte>*{aspect-ratio:1;display:grid;place-items:center;border-radius:7px;font-family:var(--head);font-weight:600;font-size:clamp(13px,4vw,18px);font-variant-numeric:tabular-nums}
+.carte .tete{color:var(--blue);font-weight:700}
+.carte button{border:2px solid var(--b);background:var(--c);cursor:pointer;padding:0;color:var(--ink)}
+.carte .s2{color:#1d2433}
+.carte .s3{--c:var(--ok-bg)}
+.carte button.sel{outline:3px solid var(--blue);outline-offset:1px}
+.detail{margin-top:12px;min-height:110px}
+
+/* cours */
+.bloc{background:var(--card);border:2px solid var(--line);border-radius:var(--r-md);padding:14px 16px;margin-top:12px}
+.bloc>.lab{display:block;font-family:var(--head);font-weight:600;font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--blue);margin-bottom:4px}
+.bloc p{margin:6px 0 0}.bloc p:first-of-type{margin-top:0}
+.bloc ul{margin:6px 0 0;padding-left:22px}.bloc li{margin:4px 0}
+.bloc.cle{border-color:var(--blue)}
+.calc{font-family:var(--head);font-weight:600;font-size:20px;line-height:1.6;margin:8px 0 0;font-variant-numeric:tabular-nums}
+.calc .r{background:var(--hl);color:#1d2433;border-radius:6px;padding:0 5px}
+.points{display:flex;gap:18px;justify-content:center;align-items:center;margin:10px 0 2px;flex-wrap:wrap}
+.points svg{display:block}
+.points figcaption{text-align:center;font-family:var(--head);font-weight:600;font-size:17px}
+
+/* apprendre une table */
+.liste{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.liste span{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:6px 10px;font-family:var(--head);font-weight:600;font-size:20px;font-variant-numeric:tabular-nums}
+.liste b{color:var(--blue)}
+</style>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icones/icone-180.png">
+<meta name="apple-mobile-web-app-title" content="Révisions">
+</head>
+<body>
+<main class="wrap" id="app"></main>
+<script src="../exercices/moteur.js"></script>
+<script src="../exercices/maths-tables-multiplication.js"></script>
+<script>
+const { h, shuffle } = Moteur;
+const B = Moteur.banques["maths-tables-multiplication"];
+const { FAITS, ORDRE, cle, astuce } = B.produit.outils;
+const one = a => a[Math.floor(Math.random() * a.length)];
+const $ = (s, el = document) => el.querySelector(s);
+const app = $("#app");
+const store = { get(k, d) { try { const v = localStorage.getItem("tm:" + k); return v ? JSON.parse(v) : d } catch (e) { return d } }, set(k, v) { try { localStorage.setItem("tm:" + k, JSON.stringify(v)) } catch (e) {} } };
+
+/* ===== Le suivi de chaque calcul (boîtes à revoir de plus en plus loin) =====
+ * tm:faits  { "6x7": { n: niveau 0 à 6, d: "AAAA-MM-JJ" prochaine révision } }
+ * Niveau 0 : pas encore appris. Réponse juste et rapide : +1 niveau, et le calcul revient
+ * de plus en plus tard (1, 2, 4, 8, 16, 30 jours). Juste mais lent : même niveau, revient demain.
+ * Faux : retour au niveau 1, il revient dans la séance puis demain.
+ * Par cœur : niveau 5 ou plus, donc su vite après au moins 8 jours sans le voir.
+ * tm:jours  dates des entraînements du jour faits · tm:best  nombre de calculs par cœur (sur 36) */
+const ECART = [0, 1, 2, 4, 8, 16, 30];
+const PAR_COEUR = 5, RAPIDE = 4000; // en millisecondes, appui sur OK compris
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const dans = n => { const d = new Date(); d.setDate(d.getDate() + n); return iso(d) };
+const auj = () => iso(new Date());
+const faits = () => store.get("faits", {});
+const niv = k => (faits()[k] || { n: 0 }).n;
+function noter(k, n, d) { const F = faits(); F[k] = { n, d: d || dans(ECART[n]) }; store.set("faits", F); store.set("best", FAITS.filter(f => (F[f.k] || {}).n >= PAR_COEUR).length) }
+const classe = n => n === 0 ? "s0" : n <= 2 ? "s1" : n < PAR_COEUR ? "s2" : "s3";
+const NOM = ["Pas encore appris", "À apprendre", "Ça vient", "Par cœur"];
+const etatNum = n => +classe(n)[1];
+function comptes() { const c = [0, 0, 0, 0]; FAITS.forEach(f => c[etatNum(niv(f.k))]++); return c }
+const dus = () => { const F = faits(), a = auj(); return FAITS.filter(f => F[f.k] && F[f.k].n > 0 && F[f.k].d <= a) };
+const commence = () => FAITS.some(f => faits()[f.k]);
+function serieJours() { const j = new Set(store.get("jours", [])); const d = new Date(); if (!j.has(iso(d))) d.setDate(d.getDate() - 1); let n = 0; while (j.has(iso(d))) { n++; d.setDate(d.getDate() - 1) } return n }
+const sens = f => Math.random() < .5 ? [f.a, f.b] : [f.b, f.a];
+
+/* ===== Petits outils d'affichage ===== */
+let clavierActif = null;
+document.addEventListener("keydown", e => { if (clavierActif) clavierActif(e) });
+function chrome(title) { clavierActif = null; app.innerHTML = ""; const top = h(`<div class="top"><button class="back" aria-label="Retour au menu">‹</button><h2>${title}</h2></div>`); top.querySelector(".back").onclick = () => { if (location.hash.length > 1) location.hash = ""; else home() }; app.append(top); const body = h("<div></div>"); app.append(body); window.scrollTo(0, 0); return body }
+function bar(el) { const b = h('<div class="bar"><i></i></div>'); el.prepend(b); return p => b.firstChild.style.width = (p * 100) + "%" }
+function tabs(el, items, onPick) { const t = h(`<div class="tabs">${items.map(([k, l]) => `<button data-k="${k}">${l}</button>`).join("")}</div>`); el.append(t); const set = k => { t.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === k)); onPick(k) }; t.querySelectorAll("button").forEach(b => b.onclick = () => set(b.dataset.k)); set(items[0][0]); return t }
+function nextBtn(el, onDone, label) { const nx = h(`<button class="main-btn">${label}</button>`); nx.onclick = onDone; el.append(nx); return nx }
+const bloc = (lab, html, cls = "") => `<div class="bloc ${cls}"><span class="lab">${lab}</span>${html}</div>`;
+function jauge(c) { return `<div class="jauge" aria-hidden="true">${[3, 2, 1].map(i => `<i class="s${i}" style="width:${c[i] / 36 * 100}%;background:var(--c)"></i>`).join("")}</div>
+  <div class="leg">${[3, 2, 1, 0].map(i => `<span class="s${i}">${NOM[i]} : ${c[i]}</span>`).join("")}</div>` }
+
+/* Une question « a × b = ? » avec un clavier de chiffres.
+ * fini(juste, duree) quand c'est réglé. Sur une erreur, la bonne réponse s'affiche avec l'astuce
+ * et l'élève la recopie avant de continuer (corriger soi-même aide à retenir). */
+function question(el, a, b, fini, { sous = "", corrige = true } = {}) {
+  el.innerHTML = ""; const p = a * b; let tape = "", phase = "q", t0 = performance.now();
+  if (sous) el.append(h(`<div class="compte">${sous}</div>`));
+  const ex = h(`<div class="expr" aria-live="polite">${a} × ${b} = <span class="slot">&nbsp;</span></div>`); el.append(ex);
+  const etat = h('<div class="etat"></div>'); el.append(etat);
+  const corr = h("<div></div>"); el.append(corr);
+  const kb = h(`<div class="clavier">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button data-c="${n}">${n}</button>`).join("")}<button data-c="x" aria-label="Effacer">⌫</button><button data-c="0">0</button><button data-c="ok" class="go">OK</button></div>`);
+  el.append(kb);
+  const slot = ex.querySelector(".slot");
+  const montre = () => slot.innerHTML = tape || "&nbsp;";
+  const touche = c => {
+    if (phase === "fini" || phase === "attente") return;
+    if (c === "x") { tape = tape.slice(0, -1); montre(); return }
+    if (c === "ok") { valider(); return }
+    if (tape.length < 2) { tape += c; montre() }
+  };
+  function valider() {
+    if (!tape) return;
+    const v = Number(tape), duree = performance.now() - t0;
+    if (phase === "copie") { if (v === p) { phase = "fini"; ex.className = "expr ok"; setTimeout(() => fini(false, duree), 350) } else { tape = ""; montre(); kb.classList.remove("shake"); void kb.offsetWidth; kb.classList.add("shake") } return }
+    if (v === p) {
+      phase = "fini"; ex.className = "expr ok"; etat.className = "etat ok";
+      etat.textContent = duree <= RAPIDE ? "⚡ Réflexe !" : "Juste !";
+      setTimeout(() => fini(true, duree), duree <= RAPIDE ? 550 : 800); return
+    }
+    ex.className = "expr bad";
+    if (!corrige) { phase = "fini"; corr.innerHTML = `<div class="corr"><span class="juste">${a} × ${b} = ${p}</span></div>`; setTimeout(() => fini(false, duree), 1600); return }
+    phase = "attente"; tape = "";
+    corr.innerHTML = `<div class="corr"><span class="juste">${a} × ${b} = ${p}</span><p class="small">${astuce(a, b)}</p><p><b>Tape ${p} pour continuer.</b></p></div>`;
+    setTimeout(() => { phase = "copie"; ex.className = "expr"; montre() }, 900);
+  }
+  kb.querySelectorAll("button").forEach(btn => btn.onclick = () => touche(btn.dataset.c));
+  clavierActif = e => { if (/^[0-9]$/.test(e.key)) touche(e.key); else if (e.key === "Backspace") touche("x"); else if (e.key === "Enter") { e.preventDefault(); touche("ok") } };
+}
+
+/* ===== L'ENTRAÎNEMENT DU JOUR =====
+ * 1. les calculs à revoir aujourd'hui (les moins sus d'abord) ;
+ * 2. deux nouveaux calculs, montrés avec leur astuce, puis redemandés un peu plus loin ;
+ * 3. de quoi arriver à 12 questions avec des calculs déjà sus (ça rassure et ça entretient).
+ * Seule la première réponse à un calcul compte pour sa progression ; les reprises servent à s'entraîner. */
+function planJour() {
+  const F = faits();
+  const aRevoir = shuffle(dus()).sort((x, y) => F[x.k].n - F[y.k].n).slice(0, 20);
+  const enCours = FAITS.filter(f => { const n = (F[f.k] || {}).n || 0; return n >= 1 && n <= 2 }).length;
+  const neufs = ORDRE.filter(f => !F[f.k] || F[f.k].n === 0).slice(0, enCours >= 14 ? 0 : enCours >= 8 || aRevoir.length > 12 ? 1 : 2);
+  const pris = new Set([...aRevoir, ...neufs].map(f => f.k));
+  const bonus = shuffle(FAITS.filter(f => !pris.has(f.k) && (F[f.k] || {}).n > 0)).slice(0, Math.max(0, 12 - aRevoir.length - neufs.length));
+  const file = shuffle([...aRevoir.map(f => ({ f, t: "revoir" })), ...bonus.map(f => ({ f, t: "bonus" }))]);
+  // Chaque nouveau : la fiche, la question tout de suite, puis 3 questions plus loin, puis encore 4 plus loin.
+  neufs.forEach((f, i) => {
+    const at = Math.min(file.length, 1 + i * 4);
+    file.splice(at, 0, { f, t: "intro" }, { f, t: "neuf" });
+    file.splice(Math.min(file.length, at + 5), 0, { f, t: "reprise" });
+    file.splice(Math.min(file.length, at + 10), 0, { f, t: "reprise" });
+  });
+  return file;
+}
+function seance(file, titre, { compteJour = true } = {}) {
+  const body = chrome(titre); const setP = bar(body); const zone = h("<div></div>"); body.append(zone);
+  const total = file.filter(x => x.t !== "intro" && x.t !== "reprise").length;
+  let k = 0, faites = 0, justes = 0, reflexes = 0; const appris = [], rates = [];
+  const remettre = (f, plus) => file.splice(Math.min(file.length, k + plus), 0, { f, t: "reprise" });
+  function etape() {
+    setP(faites / Math.max(total, 1)); window.scrollTo(0, 0);
+    if (k >= file.length) return fin();
+    const { f, t } = file[k];
+    if (t === "intro") {
+      clavierActif = null; const [a, b] = [f.a, f.b];
+      zone.innerHTML = `<div class="nouveau"><span class="lab">Nouveau calcul à retenir</span><div class="f">${a} × ${b} = <b>${a * b}</b></div><p>${astuce(a, b)}</p><p class="muted small">Lis-le à voix haute deux fois, puis on le travaille.</p></div>`;
+      nextBtn(zone, () => { k++; etape() }, "C'est parti").focus({ preventScroll: true }); return
+    }
+    const [a, b] = sens(f);
+    const sous = `<span>${t === "reprise" ? "On le revoit" : t === "neuf" ? "Nouveau" : `Calcul ${faites + 1} sur ${total}`}</span><span>${justes} juste${justes > 1 ? "s" : ""}</span>`;
+    question(zone, a, b, (ok, duree) => {
+      if (t !== "reprise") {
+        faites++; if (ok) justes++; if (ok && duree <= RAPIDE) reflexes++;
+        const n = niv(f.k);
+        if (t === "neuf") { noter(f.k, 1); appris.push(f); if (!ok) remettre(f, 2) }
+        else if (!ok) { noter(f.k, 1); rates.push(f); remettre(f, 3); remettre(f, 7) }
+        else if (t === "revoir") { if (duree <= RAPIDE) noter(f.k, Math.min(6, n + 1)); else noter(f.k, Math.max(1, n), dans(1)) }
+        // un calcul « bonus » réussi ne change pas : il n'était pas encore à revoir
+      } else if (!ok && file.filter(x => x.f === f && x.t === "reprise").length < 4) remettre(f, 3);
+      k++; etape();
+    }, { sous });
+  }
+  function fin() {
+    clavierActif = null; setP(1);
+    if (compteJour && faites) { const j = store.get("jours", []); if (!j.includes(auj())) { j.push(auj()); store.set("jours", j.slice(-400)) } }
+    const c = comptes(), s = serieJours();
+    zone.innerHTML = "";
+    zone.append(h(`<div class="score"><div class="n">${justes}/${faites}</div><p class="prompt">${justes === faites ? "Sans faute, bravo !" : justes >= faites * .7 ? "Très bien !" : "Bien joué d'avoir tenu jusqu'au bout. Les erreurs reviendront demain."}</p></div>`));
+    zone.append(h(`<div class="bilan"><div><b>${reflexes}</b>⚡ réflexes</div><div><b>${appris.length}</b>nouveau${appris.length > 1 ? "x" : ""}</div><div><b>${c[3]}</b>par cœur sur 36</div></div>`));
+    if (appris.length) zone.append(h(`<div class="bloc cle"><span class="lab">Tu as appris</span><p class="calc">${appris.map(f => `${f.a} × ${f.b} = <span class="r">${f.p}</span>`).join("<br>")}</p></div>`));
+    if (rates.length) zone.append(h(`<div class="bloc"><span class="lab">Ils reviennent demain</span><p class="calc">${rates.map(f => `${f.a} × ${f.b} = ${f.p}`).join("<br>")}</p></div>`));
+    if (compteJour && s) zone.append(h(`<p class="prompt" style="text-align:center">🔥 ${s} jour${s > 1 ? "s" : ""} d'affilée</p>`));
+    nextBtn(zone, () => seance(planBonus(), "Un tour de plus", { compteJour: false }), "Encore un petit tour");
+    const hm = h('<button class="ghost-btn">Retour au menu</button>'); hm.onclick = () => location.hash = ""; zone.append(hm);
+  }
+  etape();
+}
+// Un tour de plus : 10 calculs parmi les moins sus. Une erreur les fait redescendre, une réussite ne change rien.
+function planBonus() {
+  const F = faits(); const vus = FAITS.filter(f => (F[f.k] || {}).n > 0);
+  const liste = vus.length ? shuffle(vus).sort((x, y) => F[x.k].n - F[y.k].n).slice(0, 10) : ORDRE.slice(0, 10);
+  return shuffle(liste).map(f => ({ f, t: vus.length ? "bonus" : "neuf" }));
+}
+function jour() { if (!commence()) { location.hash = "point"; return } seance(planJour(), "Entraînement du jour") }
+
+/* ===== FAIRE LE POINT : les 36 calculs une fois, pour savoir où on en est ===== */
+function point() {
+  const body = chrome("Faire le point"); const zone = h("<div></div>"); body.append(zone);
+  zone.append(h(`<div class="bloc cle"><span class="lab">Comment ça marche</span><p>Les 36 calculs des tables de 2 à 9 vont passer une fois chacun. Pas de chrono affiché, pas de note : ça sert juste à savoir ce que tu connais déjà.</p><p>Si tu ne sais pas, tape ce qui te vient : ce n'est pas grave, on l'apprendra ensemble.</p><p class="muted small">Environ 3 minutes.</p></div>`));
+  nextBtn(zone, partie, "Commencer").focus({ preventScroll: true });
+  function partie() {
+    const liste = shuffle(FAITS); let k = 0; zone.innerHTML = ""; const inner = h("<div></div>"); zone.append(inner); const setP2 = bar(zone);
+    const res = { vite: 0, lent: 0, faux: 0 };
+    const etape = () => { setP2(k / 36); window.scrollTo(0, 0);
+      if (k === 36) return fin(res);
+      const f = liste[k], [a, b] = sens(f);
+      question(inner, a, b, (ok, duree) => {
+        const F = faits(), n = (F[f.k] || { n: 0 }).n;
+        if (ok && duree <= RAPIDE) { res.vite++; if (n < 3) noter(f.k, 3, dans(2)) }
+        else if (ok) { res.lent++; noter(f.k, Math.min(Math.max(n, 1), 2), dans(1)) }
+        else { res.faux++; noter(f.k, n > 0 ? 1 : 0, auj()) }
+        k++; etape() }, { sous: `<span>Calcul ${k + 1} sur 36</span><span></span>`, corrige: false }) };
+    etape();
+  }
+  function fin(res) {
+    clavierActif = null; zone.innerHTML = "";
+    zone.append(h(`<div class="score"><div class="n">${res.vite + res.lent}/36</div><p class="prompt">C'est noté !</p></div>`));
+    zone.append(h(`<div class="bilan"><div><b>${res.vite}</b>⚡ réflexes</div><div><b>${res.lent}</b>justes en cherchant</div><div><b>${res.faux}</b>à apprendre</div></div>`));
+    zone.append(h(`<p>À partir de demain, l'<b>entraînement du jour</b> te fera revoir ceux qui ne sont pas encore des réflexes, et t'apprendra les autres deux par deux, avec leur astuce.</p>`));
+    nextBtn(zone, () => location.hash = "carte", "Voir ma carte des tables");
+    const hm = h('<button class="ghost-btn">Retour au menu</button>'); hm.onclick = () => location.hash = ""; zone.append(hm);
+  }
+}
+
+/* ===== MA CARTE DES TABLES ===== */
+function carte() {
+  const body = chrome("Ma carte des tables"); const F = faits();
+  body.append(h(`<p class="muted small">Chaque case est un calcul. Sa couleur dit où tu en es. Touche une case pour voir son astuce.</p>`));
+  body.append(h(jauge(comptes())));
+  const g = h('<div class="carte"></div>');
+  g.append(h('<span class="tete">×</span>')); for (let b = 2; b <= 9; b++) g.append(h(`<span class="tete">${b}</span>`));
+  const detail = h('<div class="detail"></div>');
+  for (let a = 2; a <= 9; a++) { g.append(h(`<span class="tete">${a}</span>`));
+    for (let b = 2; b <= 9; b++) { const k = cle(a, b), n = (F[k] || { n: 0 }).n;
+      const c = h(`<button class="${classe(n)}" aria-label="${a} fois ${b} égale ${a * b}, ${NOM[etatNum(n)]}">${a * b}</button>`);
+      c.onclick = () => { g.querySelectorAll(".sel").forEach(x => x.classList.remove("sel")); c.classList.add("sel");
+        const e = F[k]; const quand = !e || !e.n ? "" : e.d <= auj() ? "À revoir aujourd'hui." : `Prochaine révision : ${new Date(e.d + "T12:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })}.`;
+        detail.innerHTML = bloc(NOM[etatNum(n)], `<p class="calc">${a} × ${b} = <span class="r">${a * b}</span></p><p>${astuce(a, b)}</p>${quand ? `<p class="muted small">${quand}</p>` : ""}`) };
+      g.append(c) } }
+  body.append(g, detail);
+  body.append(h(`<p class="muted small">Tu vois ? La carte est symétrique : ${"3 × 7"} et ${"7 × 3"} ont la même couleur, c'est le même calcul.</p>`));
+}
+
+/* ===== LES ASTUCES ===== */
+function points(l, c) { const r = 9, gap = 22, w = c * gap, ht = l * gap; let s = ""; for (let i = 0; i < l; i++) for (let j = 0; j < c; j++) s += `<circle cx="${j * gap + gap / 2}" cy="${i * gap + gap / 2}" r="${r - 2}" fill="var(--blue)"/>`; return `<svg width="${w}" height="${ht}" viewBox="0 0 ${w} ${ht}" aria-hidden="true">${s}</svg>` }
+function cours() {
+  const body = chrome("Les astuces");
+  body.innerHTML += [
+    bloc("Moins à apprendre que tu crois", `<p>3 × 7, ce sont 3 rangées de 7. Tourne le dessin : ce sont 7 rangées de 3. Même nombre de points !</p>
+      <div class="points"><figure style="margin:0">${points(3, 7)}<figcaption>3 × 7 = 21</figcaption></figure><figure style="margin:0">${points(7, 3)}<figcaption>7 × 3 = 21</figcaption></figure></div>
+      <p>Donc chaque calcul compte pour deux. Dans les tables de 2 à 9, il n'y a que <b>36 calculs différents</b> à retenir, pas 64.</p>`, "cle"),
+    bloc("× 1 et × 10", `<p>× 1 ne change rien : 7 × 1 = 7.<br>× 10, on ajoute un zéro : 7 × 10 = 70.</p>`),
+    bloc("Table de 2 : le double", `<p class="calc">7 × 2 = 7 + 7 = <span class="r">14</span></p>`),
+    bloc("Table de 5 : la moitié de × 10", `<p class="calc">8 × 10 = 80, la moitié : <span class="r">40</span></p><p>Les résultats de la table de 5 finissent toujours par 0 ou par 5.</p>`),
+    bloc("Table de 9 : × 10 moins une fois", `<p class="calc">7 × 9 = 70 − 7 = <span class="r">63</span></p>
+      <p>Vérifie : les deux chiffres font 9 ensemble (6 + 3 = 9), et le chiffre des dizaines est juste avant le nombre (7 × 9 → 6…).</p>
+      <p><b>Avec les doigts</b> : pose tes 10 doigts sur la table. Pour 7 × 9, baisse le 7<sup>e</sup> doigt en partant de la gauche. À gauche, 6 doigts : 6 dizaines. À droite, 3 doigts : 3 unités. 7 × 9 = 63.</p>`),
+    bloc("Table de 4 : le double du double", `<p class="calc">6 × 4 : 6 → 12 → <span class="r">24</span></p>`),
+    bloc("Table de 8 : trois fois le double", `<p class="calc">7 × 8 : 7 → 14 → 28 → <span class="r">56</span></p><p>Et pour 7 × 8 : 56 = 7 × 8, les chiffres 5, 6, 7, 8 se suivent.</p>`),
+    bloc("Table de 3 : le double plus une fois", `<p class="calc">7 × 3 = 14 + 7 = <span class="r">21</span></p>`),
+    bloc("Table de 6 : × 5 plus une fois", `<p class="calc">7 × 6 = 35 + 7 = <span class="r">42</span></p>`),
+    bloc("Table de 7 : presque rien de nouveau !", `<p>Avec les astuces des autres tables, tu connais déjà 7 × 2, 7 × 3, 7 × 4, 7 × 5, 7 × 6, 7 × 8 et 7 × 9. Il ne reste qu'un seul calcul à apprendre tout seul :</p><p class="calc">7 × 7 = <span class="r">49</span></p>`),
+    bloc("Les astuces, puis le réflexe", `<p>Une astuce sert à <b>retrouver</b> un résultat quand on l'a oublié. Le but, c'est de ne plus en avoir besoin : que 7 × 8 = 56 vienne tout seul, en moins de 3 secondes, comme ton prénom.</p><p>Pour ça, le mieux est <b>un peu chaque jour</b> : 5 minutes d'entraînement du jour valent mieux qu'une heure le dimanche.</p>`, "cle"),
+  ].join("");
+}
+
+/* ===== APPRENDRE UNE TABLE (sans effet sur la carte) ===== */
+const TABLES = [2, 3, 4, 5, 6, 7, 8, 9];
+const ASTUCE_TABLE = { 2: "× 2, c'est le double : 6 × 2 = 6 + 6 = 12.", 3: "× 3, c'est le double plus une fois : 6 × 3 = 12 + 6 = 18.", 4: "× 4, c'est le double du double : 6 → 12 → 24.", 5: "× 5, c'est la moitié de × 10 : 6 × 10 = 60, la moitié : 30.", 6: "× 6, c'est × 5 plus une fois : 7 × 6 = 35 + 7 = 42.", 7: "Pense aux autres tables : 7 × 6 = 6 × 7, 7 × 8 = 8 × 7… Le seul à apprendre tout seul : 7 × 7 = 49.", 8: "× 8, c'est trois fois le double : 6 → 12 → 24 → 48.", 9: "× 9, c'est × 10 moins une fois : 6 × 9 = 60 − 6 = 54." };
+function apprendre() {
+  const body = chrome("Apprendre une table"); const zone = h("<div></div>");
+  tabs(body, TABLES.map(t => [t, `× ${t}`]), t => montrer(+t)); body.append(zone);
+  function montrer(t) {
+    clavierActif = null; zone.innerHTML = "";
+    zone.append(h(`<div class="liste">${Array.from({ length: 10 }, (_, i) => `<span>${t} × ${i + 1} = <b>${t * (i + 1)}</b></span>`).join("")}</div>`));
+    zone.append(h(`<p class="muted small" style="margin-top:10px">${ASTUCE_TABLE[t]}</p>`));
+    zone.append(h(`<p>Lis-la à voix haute, cache-la, puis réponds :</p>`));
+    nextBtn(zone, () => jeu(t, false), "Dans l'ordre");
+    const d = h('<button class="ghost-btn">Dans le désordre</button>'); d.onclick = () => jeu(t, true); zone.append(d);
+  }
+  function jeu(t, melange) {
+    let liste = Array.from({ length: 8 }, (_, i) => i + 2); if (melange) liste = shuffle(liste);
+    let k = 0, bons = 0; zone.innerHTML = ""; const inner = h("<div></div>"); zone.append(inner);
+    const etape = () => { if (k === liste.length) { clavierActif = null; inner.innerHTML = ""; inner.append(h(`<div class="score"><div class="n">${bons}/8</div><p class="prompt">${bons === 8 ? `La table de ${t} est dans ta tête !` : "Relis-la et recommence !"}</p></div>`)); nextBtn(inner, () => jeu(t, true), "Dans le désordre"); const r = h('<button class="ghost-btn">Revoir la table</button>'); r.onclick = () => montrer(t); inner.append(r); return }
+      const n = liste[k]; const [a, b] = Math.random() < .5 || !melange ? [t, n] : [n, t];
+      question(inner, a, b, ok => { if (ok) bons++; k++; etape() }, { sous: `<span>Table de ${t}</span><span>${k + 1} sur 8</span>` }) };
+    etape();
+  }
+}
+
+/* ===== LE JEU DES FACTEURS (questions du défi du jour) ===== */
+function facteurs() {
+  const body = chrome("Le jeu des facteurs"); const zone = h("<div></div>"); body.append(zone);
+  const n = 10; let k = 0, bons = 0; const setP = bar(zone); const inner = h("<div></div>"); zone.append(inner);
+  const etape = () => { setP(k / n); window.scrollTo(0, 0);
+    if (k === n) { inner.innerHTML = ""; inner.append(h(`<div class="score"><div class="n">${bons}/${n}</div><p class="prompt">${bons === n ? "Sans faute !" : bons >= 7 ? "Très bien !" : "Continue, ça rentre !"}</p></div>`)); nextBtn(inner, facteurs, "Rejouer"); return }
+    one([B.facteur, B.decompose])().run(inner, `Question ${k + 1} sur ${n} · cela sert aussi pour les divisions et les fractions`, ok => { if (ok) bons++; k++; etape() }) };
+  etape();
+}
+
+/* ===== ACCUEIL ===== */
+const ACTS = [
+  { id: "carte", ic: "▦", t: "Ma carte des tables", d: "Tous les calculs, en couleur selon ce que tu sais" },
+  { id: "cours", ic: "★", t: "Les astuces", d: "Retrouver un résultat oublié, table par table" },
+  { id: "apprendre", ic: "≡", t: "Apprendre une table", d: "La lire, la cacher, la réciter" },
+  { id: "facteurs", ic: "?", t: "Le jeu des facteurs", d: "7 × ? = 56, quelle multiplication donne 48 ?" },
+  { id: "point", ic: "✓", t: "Faire le point", d: "Les 36 calculs une fois, pour voir où tu en es" },
+];
+function home() {
+  clavierActif = null; app.innerHTML = "";
+  app.append(h(`<header class="hero"><h1>Les tables <span>de multiplication</span></h1><p class="sub">Maths : de 2 à 9, un peu chaque jour, jusqu'à les savoir par cœur</p></header>`));
+  const c = comptes(), s = serieJours(), fait = store.get("jours", []).includes(auj());
+  if (commence()) app.append(h(`<div class="prog"><div class="big"><b>${c[3]}</b> / 36 par cœur</div>${jauge(c)}<div class="flamme">${s ? `🔥 ${s} jour${s > 1 ? "s" : ""} d'affilée` : "Fais l'entraînement du jour pour lancer ta série !"}</div></div>`));
+  const nDus = dus().length;
+  let t = "Entraînement du jour", d = `${nDus ? `${nDus} calcul${nDus > 1 ? "s" : ""} à revoir` : "Rien à revoir"}, et de nouveaux à apprendre · 5 minutes`;
+  if (!commence()) { t = "Pour commencer : faire le point"; d = "Les 36 calculs une fois, pour savoir ce que tu connais déjà · 3 minutes" }
+  else if (c[3] === 36 && !nDus) d = "Toutes les tables sont par cœur ! Un petit tour pour les garder";
+  else if (fait) { t = "Entraînement du jour fait ✓"; d = nDus ? `Encore ${nDus} à revoir si tu veux continuer` : "Reviens demain. Tu peux refaire un tour pour le plaisir." }
+  const go = h(`<button class="exam-btn ${fait ? "fait" : ""}"><span class="t">${t}</span><span class="d">${d}</span></button>`);
+  go.onclick = () => { location.hash = !commence() ? "point" : fait && !nDus ? "bonus" : "jour" };
+  app.append(go);
+  const ul = h('<ul class="menu"></ul>'); ACTS.forEach(a => { const li = h(`<li><button><span class="ic">${a.ic}</span><span><span class="t">${a.t}</span><span class="d">${a.d}</span></span><span class="chev">›</span></button></li>`); li.firstChild.onclick = () => location.hash = a.id; ul.append(li) }); app.append(ul);
+  app.append(h(`<details class="parents"><summary>Pour les parents : comment ça marche</summary><ul>
+    <li><b>Un peu chaque jour.</b> L'entraînement du jour dure 5 minutes. Des séances courtes et régulières font mieux retenir qu'une longue séance de temps en temps.</li>
+    <li><b>Chercher dans sa mémoire plutôt que relire.</b> Chaque calcul est demandé, pas montré. En cas d'erreur, la bonne réponse et son astuce s'affichent, puis elle la tape elle-même. Le calcul revient quelques questions plus loin, puis le lendemain.</li>
+    <li><b>Des rappels de plus en plus espacés.</b> Un calcul su vite revient après 1, 2, 4, 8, 16 puis 30 jours. Il compte « par cœur » quand il est retrouvé en moins de 4 secondes après 8 jours sans le voir. Un calcul juste mais lent revient le lendemain.</li>
+    <li><b>Peu de nouveautés à la fois.</b> Deux nouveaux calculs par jour, mélangés à des calculs déjà sus, et aucun nouveau tant qu'il en reste beaucoup en cours.</li>
+    <li><b>Pas de chrono affiché.</b> La vitesse est mesurée sans le dire, pour ne pas ajouter de stress : la pression du temps peut bloquer un enfant qui a déjà du mal.</li>
+    <li>Le défi du jour de l'accueil pose aussi des questions de tables, de préférence celles qui ne sont pas encore sues.</li>
+    <li>Les progrès restent sur cet appareil : faites-la travailler toujours sur le même téléphone.</li>
+  </ul></details>`));
+  app.append(h(`<p class="foot">Cette révision a été préparée sans leçon du professeur : les tables de 2 à 9 et des astuces de calcul classiques, vérifiées sur des sites de maths.</p>`));
+  app.append(h(`<p class="foot"><a href="../" style="color:inherit">← Toutes les révisions</a></p>`));
+}
+const bonus = () => seance(planBonus(), "Un tour de plus", { compteJour: false });
+const ROUTES = { jour, bonus, point, carte, cours, apprendre, facteurs };
+function route() { const r = location.hash.slice(1); (ROUTES[r] || home)() }
+window.addEventListener("hashchange", route); route();
+</script>
+</body>
+</html>

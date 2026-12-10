@@ -135,4 +135,13 @@ window.REVISIONS = [
     score: { cle: "an6b:best", sur: 20 },
     exercices: "anglais-legends-vocabulaire.js",
   },
+  {
+    matiere: "maths",
+    titre: "Les tables de multiplication",
+    description: "De 2 à 9, 5 minutes par jour jusqu'à les savoir par cœur · astuces, carte des tables",
+    fichier: "maths-tables-multiplication.html",
+    date: "",
+    score: { cle: "tm:best", sur: 36 },
+    exercices: "maths-tables-multiplication.js",
+  },
 ];
