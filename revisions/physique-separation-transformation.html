@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Séparer les mélanges, transformation chimique · Révisions 6e</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Lexend:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../exercices/moteur.css">
+<style>
+/* la couleur de la physique-chimie remplace le bleu du moteur */
+:root{--blue:#0369A1}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--blue:#6CC3F0}}
+:root[data-theme="dark"]{--blue:#6CC3F0}
+
+/* accueil */
+.hero{padding:26px 2px 14px}
+.hero h1{font-size:clamp(32px,9vw,50px);font-weight:700;letter-spacing:-.01em;line-height:1.1}
+.hero h1 span{background:linear-gradient(transparent 62%,var(--hl) 62%,var(--hl) 92%,transparent 92%)}
+.hero .sub{color:var(--ink-soft);margin-top:8px}
+.hero svg{display:block;width:100%;max-width:420px;height:auto;margin-top:14px}
+.menu{list-style:none;margin:8px 0 0;padding:0;background:var(--card);border-radius:var(--r-lg);border:2px solid var(--line);overflow:hidden}
+.menu li+li{border-top:2px solid var(--line)}
+.menu button{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;width:100%;padding:14px;background:none;border:0;text-align:left;cursor:pointer}
+.menu .ic{font-family:var(--head);font-weight:700;font-size:18px;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:var(--paper);color:var(--blue);border:2px solid var(--line)}
+.menu .t{font-family:var(--head);font-weight:600;font-size:19px;display:block}
+.menu .d{font-size:14px;color:var(--ink-soft);display:block}
+.menu .chev{font-size:22px;color:var(--ink-soft)}
+.exam-btn{display:block;width:100%;margin-top:18px;padding:18px 20px;border:0;border-radius:var(--r-lg);background:var(--blue);color:var(--on-ink);text-align:left;cursor:pointer}
+.exam-btn .t{font-family:var(--head);font-weight:700;font-size:25px;display:block}
+.exam-btn .d{font-size:14px;opacity:.9}
+.foot{margin-top:22px;font-size:14px;color:var(--ink-soft)}
+
+/* le cours */
+.bloc{background:var(--card);border:2px solid var(--line);border-radius:var(--r-lg);padding:16px;margin-bottom:14px}
+.bloc h3{font-family:var(--head);font-weight:600;font-size:20px;margin:0 0 8px;color:var(--blue)}
+.bloc p{margin:8px 0}
+.bloc ul{margin:8px 0;padding-left:20px}
+.bloc li{margin:4px 0}
+.formule{font-family:var(--head);font-weight:600;font-size:19px;text-align:center;padding:10px;border-radius:var(--r-md);background:var(--paper);border:2px dashed var(--line)}
+.piege{border-color:var(--red)}
+.piege h3{color:var(--red)}
+.piege .non{color:var(--red);text-decoration:line-through}
+.piege .oui{color:var(--green);font-weight:600}
+.complement{font-size:14px;color:var(--ink-soft)}
+.trois{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}
+.trois figure{margin:0;text-align:center;font-size:14px}
+.trois svg{display:block;width:100%;height:auto}
+.trois figcaption{font-family:var(--head);font-weight:600;font-size:16px}
+
+/* tableaux */
+.tab{width:100%;border-collapse:collapse;background:var(--card);font-size:15px}
+.tab th,.tab td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tab th{font-family:var(--head);font-weight:600;font-size:15px;color:var(--ink-soft)}
+.tab td+td,.tab th+th{border-left:1px solid var(--line)}
+.tab td:first-child{font-weight:600}
+.tabbox{border:2px solid var(--line);border-radius:var(--r-md);overflow:hidden}
+.titre{margin-top:8px;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+
+/* cartes */
+.face{display:block;width:100%;min-height:230px;border-radius:var(--r-lg);padding:26px 20px;text-align:center;border:2px solid var(--line);cursor:pointer}
+.face.front{background:var(--card);padding-top:44px}
+.face.back{display:none;background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.fcard.on .front{display:none}.fcard.on .back{display:block}
+.face .w{display:block;font-family:var(--head);font-weight:600;font-size:23px;line-height:1.3}
+.face .hint{display:block;margin-top:30px;font-size:14px;opacity:.7}
+.face .lab{display:block;font-family:var(--head);font-weight:600;font-size:17px;margin-bottom:12px;opacity:.8;text-align:left}
+.face .def{display:block;font-size:19px;line-height:1.5;text-align:left}
+.face .ex{display:block;font-size:15px;margin-top:12px;opacity:.8;text-align:left}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.two button{padding:14px;border-radius:var(--r-md);border:0;font-family:var(--head);font-weight:600;font-size:19px;cursor:pointer}
+.b-bad{background:var(--bad-bg);color:var(--red)} .b-ok{background:var(--ok-bg);color:var(--green)}
+.counter{display:flex;justify-content:space-between;font-size:14px;color:var(--ink-soft);margin-bottom:6px}
+
+/* tri */
+.mot{text-align:center;font-family:var(--head);font-weight:700;font-size:28px;padding:24px 10px;background:var(--card);border:2px solid var(--line);border-radius:var(--r-lg)}
+.tri{display:grid;gap:10px;margin-top:14px}
+.tri button{padding:13px 15px;border-radius:var(--r-md);border:2px solid var(--line);background:var(--card);font-size:17px;text-align:left;cursor:pointer}
+.tri button small{display:block;color:var(--ink-soft);font-size:13px}
+.tri button.ok{background:var(--ok-bg);border-color:var(--green)} .tri button.bad{background:var(--bad-bg);border-color:var(--red)}
+.tri button:disabled{cursor:default}
+.pourquoi{margin-top:12px;font-size:15px;color:var(--ink-soft)}
+.cols td{font-weight:400!important}
+.cols td span{display:block}
+.cols td span.faux{color:var(--red);text-decoration:line-through}
+.recap .it{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.recap .it b{display:block}
+</style>
+<style>
+.picgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:10px 0}
+.picgrid figure{margin:0;background:var(--card);border:2px solid var(--line);border-radius:var(--r-md);padding:10px;text-align:center}
+.picgrid svg{display:block;margin:0 auto}
+.picgrid figcaption{font-family:var(--head);font-weight:600;font-size:16px;margin-top:4px}
+.picgrid small{display:block;font-size:13px;color:var(--ink-soft)}
+.opt svg{display:block;margin:0 auto}
+.figbox{background:var(--card);border:2px solid var(--line);border-radius:var(--r-md);padding:8px;text-align:center}
+.etapes{counter-reset:e;list-style:none;padding:0}
+.etapes li{counter-increment:e;position:relative;padding-left:34px;margin:8px 0}
+.etapes li::before{content:counter(e);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--blue);color:var(--on-ink);font-family:var(--head);font-weight:700;font-size:14px;display:grid;place-items:center}
+.def{font-family:var(--head);font-weight:600;font-size:18px;padding:10px 12px;border-radius:var(--r-md);background:var(--paper);border:2px dashed var(--line)}
+</style>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icones/icone-180.png">
+<meta name="apple-mobile-web-app-title" content="Révisions">
+</head>
+<body>
+<main class="wrap" id="app"></main>
+<script src="../exercices/moteur.js"></script>
+<script src="../exercices/physique-etats-melanges-dissolution.js"></script>
+<script src="../exercices/physique-separation-transformation.js"></script>
+<script>
+const { h, esc, shuffle } = Moteur;
+const B = Moteur.banques["physique-separation-transformation"];
+const A = Moteur.banques["physique-etats-melanges-dissolution"];
+const $ = (s, el = document) => el.querySelector(s);
+const app = $("#app");
+const store = { get(k, d) { try { const v = localStorage.getItem("pc6b:" + k); return v ? JSON.parse(v) : d } catch (e) { return d } }, set(k, v) { try { localStorage.setItem("pc6b:" + k, JSON.stringify(v)) } catch (e) {} } };
+const Maj = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+function chrome(title) { app.innerHTML = ""; const top = h(`<div class="top"><button class="back" aria-label="Retour au menu">‹</button><h2>${title}</h2></div>`); top.querySelector(".back").onclick = () => { location.hash = "" }; app.append(top); const body = h("<div></div>"); app.append(body); window.scrollTo(0, 0); return body }
+function bar(el) { const b = h('<div class="bar"><i></i></div>'); el.prepend(b); return p => b.firstChild.style.width = (p * 100) + "%" }
+function tabs(el, items, onPick) { const t = h(`<div class="tabs">${items.map(([k, l]) => `<button data-k="${k}">${l}</button>`).join("")}</div>`); el.append(t); const set = k => { t.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === k)); onPick(k) }; t.querySelectorAll("button").forEach(b => b.onclick = () => set(b.dataset.k)); set(items[0][0]); return t }
+function nextBtn(el, onDone, label) { const nx = h(`<button class="main-btn">${label}</button>`); nx.onclick = onDone; el.append(nx); return nx }
+function serie(zone, n, gen) {
+  zone.innerHTML = ""; let k = 0, good = 0; const setP = bar(zone); const inner = h("<div></div>"); zone.append(inner);
+  const step = () => { setP(k / n); window.scrollTo(0, 0);
+    if (k === n) { inner.innerHTML = ""; inner.append(h(`<div class="score"><div class="n">${good}/${n}</div><p class="prompt">${good === n ? "Sans faute !" : good >= n * .7 ? "Très bien !" : "Continue, ça rentre !"}</p></div>`)); nextBtn(inner, () => serie(zone, n, gen), "Une autre série"); return }
+    gen().run(inner, `Question ${k + 1} sur ${n}`, ok => { if (ok) good++; k++; step() }) }; step();
+}
+const COMPLEMENT = `<p class="complement">Ce point n'est pas sur tes feuilles : il vient de cours en ligne qui disent tous la même chose. Compare avec ton cahier, et c'est ton cahier qui compte.</p>`;
+
+/* ===== 1. LE COURS ===== */
+function cours() {
+  const body = chrome("Le cours"); const zone = h("<div></div>");
+  tabs(body, [["melanges", "Mélanges"], ["separer", "Séparer"], ["transfo", "Transformation"], ["schema", "Schéma"], ["pieges", "Pièges"]], k => {
+    zone.innerHTML = ""; zone.append(h(`<div>${COURS[k]()}</div>`)); window.scrollTo(0, 0);
+  }); body.append(zone);
+}
+const COURS = {
+  melanges: () => `
+  <div class="bloc"><h3>Homogène ou hétérogène</h3><ul>
+  <li><b>Homogène</b> : on ne distingue pas les constituants à l'œil nu (l'eau salée, le sirop de menthe).</li>
+  <li><b>Hétérogène</b> : on distingue au moins deux constituants à l'œil nu (l'eau et l'huile, l'eau poivrée).</li></ul></div>
+  <div class="bloc"><h3>Peut-on toujours mélanger deux liquides ?</h3>
+  <p class="def">Un liquide est dit <b>miscible</b> avec l'eau s'il forme un mélange <b>homogène</b> avec l'eau.<br>Un liquide est dit <b>non miscible</b> avec l'eau s'il forme un mélange <b>hétérogène</b> avec l'eau.</p>
+  <ul><li><b>Miscibles</b> avec l'eau : le vinaigre, les colorants alimentaires, les sirops.</li>
+  <li><b>Non miscible</b> avec l'eau : l'huile. Elle forme deux couches.</li>
+  <li>Eau + huile : le résultat <b>ne dépend pas de l'ordre</b> dans lequel on verse. C'est toujours l'huile qui remonte à la surface.</li>
+  <li>Dans un verre, avant qu'on mélange, les sirops forment des couches parce qu'ils n'ont pas la même densité (le plus lourd est en bas). On pourrait croire qu'ils ne sont pas miscibles, mais une fois mélangés, on ne voit plus qu'un seul liquide : ils sont <b>miscibles</b>.</li>
+  <li>Sur la vinaigrette, on lit « agiter avant emploi » : l'huile et le vinaigre <b>ne sont pas miscibles</b>. Au repos, ils se séparent.</li></ul></div>
+  <div class="bloc"><h3>Pour obtenir un mélange homogène</h3><ul>
+  <li>On mélange des <b>liquides miscibles</b> (eau + sirop).</li>
+  <li>Ou on dissout un <b>solide</b> dans un liquide (eau + sel = eau salée).</li></ul></div>`,
+  separer: () => `
+  <div class="bloc"><h3>Séparer le sel et le poivre</h3>
+  <p>Le professeur a mélangé du sel et du poivre dans de l'eau. Comment tout récupérer ?</p>
+  <ol class="etapes"><li><b>Filtration</b> : on verse l'eau salée et poivrée dans un papier filtre placé dans un entonnoir, sur un erlenmeyer. Le <b>poivre</b> reste coincé dans le papier filtre. Dans l'erlenmeyer, il n'y a plus de poivre, mais l'eau est toujours <b>salée</b>.</li>
+  <li><b>Évaporation</b> : on chauffe l'eau salée jusqu'à l'évaporation totale de l'eau. Le <b>sel</b> reste au fond.</li></ol>
+  <div class="figbox">${B.schema.filtration("noms")}</div><p class="titre">Schéma de la filtration</p>
+  <p class="def" style="margin-top:12px"><b>Filtration</b> : on fait passer le mélange à travers un papier filtre placé dans un entonnoir. Dans le récipient placé sous l'entonnoir, on récupère le liquide. Les particules solides sont retenues par le papier filtre.</p>
+  <ul><li>Le liquide qui passe s'appelle le <b>filtrat</b>. Le solide qui reste dans le filtre s'appelle le <b>résidu</b>.</li>
+  <li>On ne filtre que ce qu'on voit (un mélange <b>hétérogène</b>). Le sel dissous passe à travers le filtre.</li></ul>
+  ${COMPLEMENT.replace("Ce point n'est pas", "Les mots « filtrat » et « résidu » ne sont pas").replace("il vient", "ils viennent")}</div>
+  <div class="bloc"><h3>Séparer deux liquides non miscibles</h3>
+  <p>On utilise une <b>ampoule à décanter</b>. On laisse reposer : l'huile, plus légère, remonte. On ouvre le robinet pour faire couler l'eau, qui est en bas, dans un bécher, et on le referme avant que l'huile arrive. C'est une <b>décantation</b>.</p>
+  ${COMPLEMENT.replace("Ce point n'est pas sur tes feuilles", "Ton cahier dit « ampoule à décanter » ; la façon de s'en servir n'est pas sur tes feuilles")}</div>
+  <div class="bloc"><h3>La chromatographie</h3>
+  <p><b>Problème</b> : le sirop de menthe est un liquide homogène vert. Contient-il un seul colorant ou un mélange de plusieurs colorants ?</p>
+  <ol class="etapes"><li>Tracer au <b>crayon à papier</b> un trait à 2 cm du bas du papier filtre (la ligne de dépôt).</li>
+  <li>Déposer avec le <b>cure-dent</b> une goutte de sirop de menthe sur le trait.</li>
+  <li>Accrocher le papier au couvercle, tache verte en bas.</li>
+  <li>Mettre de l'<b>eau salée</b> dans le verre en plastique (le pot).</li>
+  <li>Placer le couvercle : la pointe du papier touche l'eau salée.</li>
+  <li>Le verre reste <b>immobile</b>, sur un plan horizontal.</li></ol>
+  <div class="figbox">${B.schema.chromato("noms")}</div><p class="titre">Schéma de la chromatographie</p>
+  <div class="figbox" style="margin-top:12px">${B.chromato.apres()}</div><p class="titre">Après quelques minutes</p>
+  <p><b>Résultat</b> : j'observe 2 zones colorées, une <b>jaune</b> et une <b>bleue</b>.</p>
+  <p><b>Conclusion</b> : le sirop de menthe n'est pas un colorant vert pur : c'est un <b>mélange de 2 colorants</b>, jaune et bleu.</p>
+  <p class="def">Une chromatographie permet d'identifier les constituants d'un mélange homogène coloré.</p>
+  <p>Pourquoi un crayon à papier ? L'encre d'un stylo contient elle aussi des colorants, qui monteraient avec l'eau et fausseraient le résultat.</p>
+  ${COMPLEMENT.replace("Ce point n'est pas", "L'explication du crayon à papier n'est pas").replace("il vient", "elle vient")}</div>
+  <div class="bloc"><h3>Quelle technique choisir ?</h3>
+  <div class="tabbox"><table class="tab"><tr><th>Pour séparer…</th><th>On utilise…</th></tr>
+  <tr><td>un solide qu'on voit dans un liquide (poivre, sable)</td><td>la filtration</td></tr>
+  <tr><td>un solide dissous dans l'eau (sel, sucre)</td><td>l'évaporation</td></tr>
+  <tr><td>deux liquides non miscibles (eau, huile)</td><td>l'ampoule à décanter</td></tr>
+  <tr><td>les colorants d'un mélange coloré (sirop, encre)</td><td>la chromatographie</td></tr></table></div>
+  <p>L'évaporation et la chromatographie séparent les constituants d'un mélange <b>homogène</b>.</p></div>`,
+  transfo: () => `
+  <div class="bloc"><h3>La transformation chimique</h3>
+  <p>Lorsqu'on mélange certaines substances entre elles, un ou plusieurs nouveaux produits peuvent apparaître : on parle alors de <b>transformation chimique</b>.</p>
+  <p class="def">Une transformation chimique est un phénomène au cours duquel apparaît au moins une nouvelle substance.</p>
+  <p><b>Exemple</b> (l'expérience 2) : on mélange du <b>bicarbonate de sodium</b> et du <b>vinaigre</b>. Ça mousse : il se forme du <b>dioxyde de carbone</b>, un gaz.</p>
+  <p>Des bulles (un gaz qui se dégage) ou une couleur qui change sont des <b>indices</b> qu'une nouvelle substance est apparue.</p>
+  ${COMPLEMENT.replace("Ce point n'est pas", "La phrase sur les indices n'est pas").replace("il vient", "elle vient")}
+  <p><b>Ce ne sont pas</b> des transformations chimiques : dissoudre du sucre (le sucre est toujours là), mélanger de l'eau et de l'huile, faire fondre un glaçon (c'est toujours de l'eau).</p></div>
+  <div class="bloc"><h3>Les dangers des mélanges</h3>
+  <p>Dans certains cas, les nouveaux produits sont beaucoup plus dangereux que les substances qu'on a mélangées.</p>
+  <p><b>Exemple</b> : l'<b>eau de javel</b> + un <b>détartrant</b> produisent un gaz toxique, le <b>chlore</b>. Ce gaz peut provoquer une gêne respiratoire ou une intoxication.</p>
+  <p><b>Attention</b> : il ne faut pas mélanger n'importe quelles substances ensemble ! Il peut arriver qu'une transformation chimique ait lieu au sein d'un mélange. La nouvelle substance peut être dangereuse (toxique, corrosive…).</p>
+  <p>Pour éviter ces dangers, il faut toujours <b>lire les étiquettes</b> des produits et bien regarder les <b>pictogrammes de sécurité</b>. En étant informé, on peut bien se protéger.</p></div>
+  <div class="picgrid">${B.pictos.liste.map(p => `<figure>${B.pictos.dessin(p.k, 90)}<figcaption>${esc(Maj(p.nom))}</figcaption><small>${esc(p.d)}</small></figure>`).join("")}</div>
+  <p class="complement">Les noms des cinq pictogrammes sont ceux de ta feuille ; la petite phrase sous chacun est une aide en plus. Les dessins sont simplifiés : regarde aussi ceux de ta feuille.</p>`,
+  schema: () => `
+  <div class="bloc"><h3>Les règles d'un schéma</h3><ul>
+  <li>Au <b>crayon à papier</b> bien taillé, et à la <b>règle</b> pour tous les traits droits.</li>
+  <li>Pas de couleur, des traits fins et propres.</li>
+  <li>L'expérience est dessinée <b>de profil</b> (vue de côté). La surface d'un liquide est un <b>trait horizontal</b>.</li>
+  <li>Des <b>légendes</b> sur le côté : chaque trait de légende est tiré à la règle, <b>horizontal</b>, et touche l'objet. Les traits ne se croisent <b>jamais</b>.</li>
+  <li>Un <b>titre</b> : « Schéma de la filtration ».</li></ul>
+  ${COMPLEMENT.replace("Ce point n'est pas sur tes feuilles", "Ta fiche demande de « faire un schéma en respectant les règles » ; ces règles ne sont pas sur les photos").replace("il vient", "elles viennent")}</div>
+  <div class="figbox">${B.schema.filtration("noms")}</div><p class="titre">Schéma de la filtration</p>
+  <div class="figbox" style="margin-top:12px">${B.schema.chromato("noms")}</div><p class="titre">Schéma de la chromatographie</p>
+  <p class="muted small">Entraîne-toi dans « Légender les schémas », puis refais-les de mémoire sur une feuille.</p>`,
+  pieges: () => `
+  <p class="muted">Des erreurs repérées dans ton cahier. Corrige-les avant lundi !</p>
+  <div class="bloc piege"><h3>Eau + huile : ça dépend de l'ordre ?</h3><p><span class="non">Cela dépend de l'ordre dans lequel on verse</span> → <span class="oui">ça ne dépend pas de l'ordre</span></p><p>L'huile remonte toujours à la surface. C'est d'ailleurs la bonne réponse sur ta feuille : c'est la page de notes qui se trompe.</p></div>
+  <div class="bloc piege"><h3>Les sirops sont-ils miscibles ?</h3><p><span class="non">Le sirop n'est pas miscible</span> → <span class="oui">les sirops sont miscibles avec l'eau</span></p><p>Avant qu'on mélange, ils forment des couches à cause de leur densité. Une fois mélangés, on ne voit plus qu'un seul liquide.</p></div>
+  <div class="bloc piege"><h3>L'eau sucrée</h3><p><span class="non">Eau + sucre = eau sucrée, donc le mélange est hétérogène</span> → <span class="oui">l'eau sucrée est homogène</span></p><p>Le sucre est dissous : on ne le voit plus. C'est un mélange homogène.</p></div>
+  <div class="bloc piege"><h3>Le schéma de la filtration</h3><p><span class="non">Mélange homogène</span> dans le bécher → <span class="oui">mélange hétérogène</span></p><p>L'eau poivrée est hétérogène : on voit le poivre. On ne filtre que ce qu'on voit. Et le papier filtre se place <b>dans</b> l'entonnoir, pas « sur » l'entonnoir.</p></div>
+  <div class="bloc piege"><h3>Ce qu'on observe sur la chromatographie</h3><p><span class="non">2 zones : bleue + verte</span> → <span class="oui">2 zones : bleue + jaune</span></p><p>Le vert s'est justement séparé en jaune et en bleu. Ton dessin et ta conclusion corrigée le montrent bien.</p></div>
+  <div class="bloc piege"><h3>Feuille « Miscibilité de deux liquides »</h3>
+  <p>À l'observation, il faut dire <b>quel tube</b> est homogène ou hétérogène, pas recopier les définitions.</p><ul>
+  <li>Tube 1, eau + sirop de menthe : <b>homogène</b> une fois agité (miscibles).</li>
+  <li>Tube 2, eau + huile : <b>hétérogène</b>, même après agitation (au repos, l'huile remonte).</li>
+  <li>Tube 3, vinaigre + huile : <b>hétérogène</b>. C'est pour ça qu'on agite la vinaigrette avant emploi.</li>
+  <li>a. Miscible avec l'eau : le sirop de menthe. b. Non miscible avec l'eau : l'huile.</li>
+  <li>2e partie : on sépare deux liquides non miscibles avec une <b>ampoule à décanter</b>.</li></ul></div>`,
+};
+
+/* ===== 2. LÉGENDER LES SCHÉMAS ===== */
+function legender() {
+  const body = chrome("Légender les schémas"); const zone = h("<div></div>");
+  tabs(body, [["filtration", "Filtration"], ["chromato", "Chromatographie"]], k => {
+    zone.innerHTML = "";
+    const dessin = k === "filtration" ? B.schema.filtration : B.schema.chromato, L = k === "filtration" ? B.schema.legendesFiltration : B.schema.legendesChromato;
+    const titre = k === "filtration" ? "Schéma de la filtration" : "Schéma de la chromatographie";
+    let ordre = shuffle(L.map((l, i) => i)), k2 = 0, good = 0;
+    const step = () => { zone.innerHTML = "";
+      if (k2 === ordre.length) { zone.append(h(`<div class="score"><div class="n">${good}/${L.length}</div><p class="prompt">${good === L.length ? "Toutes les légendes sont justes !" : "Regarde bien le schéma complet, puis recommence."}</p></div>`), h(`<div class="figbox">${dessin("noms")}</div>`), h(`<p class="titre">${titre}</p>`));
+        nextBtn(zone, () => { ordre = shuffle(L.map((l, i) => i)); k2 = 0; good = 0; step() }, "Recommencer"); return }
+      const i = ordre[k2], l = L[i], opts = shuffle(L.map(x => x.n));
+      const inner = h("<div></div>"); zone.append(inner); bar(zone)(k2 / L.length);
+      Moteur.QCM({ cat: "Schéma", fig: dessin("nums", i + 1), prompt: `Comment s'appelle l'élément n° ${i + 1} ?`, options: opts.map(esc), correct: opts.indexOf(l.n), keep: true, grid: true, explain: esc(l.w) })
+        .run(inner, `${titre} · ${k2 + 1} sur ${L.length}`, ok => { if (ok) good++; k2++; step() });
+    }; step();
+  }); body.append(zone);
+}
+
+/* ===== 3. PICTOGRAMMES ===== */
+function pictogrammes() { const body = chrome("Les pictogrammes"); const zone = h("<div></div>");
+  tabs(body, [["voir", "Les 5 pictogrammes"], ["quiz", "Me tester"]], k => { zone.innerHTML = "";
+    if (k === "quiz") return serie(zone, 8, B.pictos);
+    zone.append(h(`<div class="picgrid">${B.pictos.liste.map(p => `<figure>${B.pictos.dessin(p.k, 100)}<figcaption>${esc(Maj(p.nom))}</figcaption><small>${esc(p.d)}</small></figure>`).join("")}</div>`));
+  }); body.append(zone) }
+
+/* ===== 4. QUELLE TECHNIQUE ? ===== */
+function technique() { const body = chrome("Quelle technique ?"); body.append(h(`<p class="muted">Filtration, évaporation, ampoule à décanter ou chromatographie : choisis la bonne technique.</p>`)); const zone = h("<div></div>"); body.append(zone); serie(zone, 8, B.separer) }
+
+/* ===== 5. EXERCICES PAR THÈME ===== */
+const GEN = { melanges: A.melanges, ...B };
+const THEMES = [["melanges", "Homogène / hétérogène"], ["miscibilite", "Miscibilité"], ["filtration", "Filtration, évaporation"], ["chromato", "Chromatographie"], ["separer", "Quelle technique ?"], ["transfo", "Transformation chimique"], ["pictos", "Pictogrammes"], ["schema", "Schémas"], ["motJuste", "Mot juste"]];
+function exercices() { const body = chrome("Exercices par thème"); const zone = h("<div></div>"); tabs(body, THEMES, k => serie(zone, 8, GEN[k])); body.append(zone) }
+
+/* ===== EXAMEN BLANC ===== */
+function examen() { const body = chrome("Examen blanc");
+  const g = ["melanges", "melanges", "miscibilite", "miscibilite", "miscibilite", "filtration", "filtration", "filtration", "chromato", "chromato", "chromato", "separer", "separer", "transfo", "transfo", "transfo", "pictos", "pictos", "schema", "motJuste"];
+  const list = shuffle(g).map(k => GEN[k]()); let k = 0, good = 0; const miss = []; const setP = bar(body); const inner = h("<div></div>"); body.append(inner);
+  const step = () => { setP(k / 20); window.scrollTo(0, 0);
+    if (k === 20) { const best = store.get("best", null); if (best === null || good > best) store.set("best", good); inner.innerHTML = "";
+      inner.append(h(`<div class="score"><div class="n">${good}/20</div><p class="prompt">${good >= 18 ? "Excellent, tu es prête pour l'éval !" : good >= 14 ? "Très bien ! Revois les quelques erreurs." : good >= 10 ? "En bonne voie. Relis le cours et les pièges, puis retente." : "Courage : relis le cours, puis retente."}</p></div>`));
+      if (miss.length) { const r = h('<div class="recap"><p class="prompt">À revoir</p></div>'); miss.forEach(m => r.append(h(`<div class="it"><b>${m.cat}</b>Réponse : ${m.a}</div>`))); inner.append(r) }
+      nextBtn(inner, examen, "Refaire un examen"); const hm = h('<button class="ghost-btn">Retour au menu</button>'); hm.onclick = () => location.hash = ""; inner.append(hm); return }
+    const q = list[k]; q.run(inner, `Question ${k + 1} sur 20`, (ok, ans) => { if (ok) good++; else miss.push({ cat: q.cat, a: ans }); k++; step() }) }; step() }
+
+/* ===== ACCUEIL ===== */
+const ACTS = [
+  { id: "cours", ic: "≡", t: "Le cours", d: "Miscibilité, séparer un mélange, transformation chimique, schéma, pièges" },
+  { id: "legender", ic: "⌖", t: "Légender les schémas", d: "La filtration et la chromatographie" },
+  { id: "pictogrammes", ic: "◇", t: "Les pictogrammes", d: "Irritant, corrosif, toxique, inflammable, environnement" },
+  { id: "technique", ic: "⇶", t: "Quelle technique ?", d: "Filtration, évaporation, ampoule à décanter, chromatographie" },
+  { id: "exercices", ic: "✓", t: "Exercices par thème", d: "Neuf thèmes, 8 questions à chaque fois" },
+];
+function home() { app.innerHTML = ""; const best = store.get("best", null);
+  const hero = `<div style="display:flex;align-items:flex-end;gap:12px;margin-top:14px"><div style="width:96px;flex:none">${B.schema.filtration("rien").replace('viewBox="0 0 340 262"', 'viewBox="40 0 180 262"').replace('<rect x="0" y="0" width="340" height="262" fill="var(--card, #fff)"/>', "")}</div><div style="display:flex;gap:6px;padding-bottom:6px">${["toxique", "corrosif", "inflammable"].map(k => B.pictos.dessin(k, 64)).join("")}</div></div>`;
+  app.append(h(`<header class="hero"><h1>Séparer les mélanges, <span>transformation chimique</span></h1><p class="sub">Physique-chimie, 6e · fiche de révision n° 3 : décrire les états et la constitution de la matière</p>${hero}</header>`));
+  const ul = h('<ul class="menu"></ul>'); ACTS.forEach(a => { const li = h(`<li><button><span class="ic">${a.ic}</span><span><span class="t">${a.t}</span><span class="d">${a.d}</span></span><span class="chev">›</span></button></li>`); li.firstChild.onclick = () => location.hash = a.id; ul.append(li) }); app.append(ul);
+  const ex = h(`<button class="exam-btn"><span class="t">Examen blanc</span><span class="d">20 questions mélangées${best !== null ? ` · meilleur score : ${best}/20` : ""}</span></button>`); ex.onclick = () => location.hash = "examen"; app.append(ex);
+  app.append(h(`<p class="foot">Fait d'après ta fiche de révision n° 3 et les feuilles de ton cahier. Quelques points ont été complétés d'après des cours en ligne (les règles du schéma, filtrat et résidu, l'ampoule à décanter) : c'est écrit dans le cours, compare avec ton cahier. Les questions « homogène / hétérogène » sont celles de la révision de novembre.</p>`));
+  app.append(h(`<p class="foot"><a href="../" style="color:inherit">← Toutes les révisions</a></p>`));
+}
+const ROUTES = { cours, legender, pictogrammes, technique, exercices, examen };
+function route() { const r = location.hash.slice(1); (ROUTES[r] || home)() }
+window.addEventListener("hashchange", route); route();
+</script>
+</body>
+</html>

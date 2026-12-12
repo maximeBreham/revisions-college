@@ -109,6 +109,15 @@ window.REVISIONS = [
     exercices: "physique-etats-melanges-dissolution.js",
   },
   {
+    matiere: "physique",
+    titre: "Séparer les mélanges, transformation chimique",
+    description: "Miscibilité · filtration, évaporation, décantation, chromatographie · pictogrammes · schémas",
+    fichier: "physique-separation-transformation.html",
+    date: "2026-12-14",
+    score: { cle: "pc6b:best", sur: 20 },
+    exercices: "physique-separation-transformation.js",
+  },
+  {
     matiere: "anglais",
     titre: "Middle school is cool",
     description: "Matières, fournitures, lieux du collège, daily routine · présent simple et ordre des mots",
